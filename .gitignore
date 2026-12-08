@@ -1,0 +1,62 @@
+# Local settings and personal notes (copy config.example.yaml to config.local.yaml)
+config.local.yaml
+CLAUDE.local.md
+docs/local/
+.claude/settings.local.json
+
+# Your items: kept on your computer only
+inbox/*
+items/*
+sold/*
+!inbox/.gitkeep
+!items/.gitkeep
+!sold/.gitkeep
+
+# Photos and screenshots
+**/photos/
+form-filled*.png
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.png
+*.PNG
+*.webp
+
+# Tracker exports
+*.csv
+*.xlsx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Chrome profile (holds the Vinted login). start-chrome.sh keeps it in the
+# home folder, outside this repo; ignored here too in case it ever moves.
+.vinted-chrome-profile/
+*chrome-profile*/
+
+# Logins and secrets
+.env
+.env.*
+*cookie*
+*token*
+*credential*
+*secret*
+storage_state*.json
+auth*.json
+*.pem
+*.key
+
+# Tool output
+.playwright-mcp/
+*.log

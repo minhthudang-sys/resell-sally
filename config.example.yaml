@@ -1,0 +1,20 @@
+# Copy this file to config.local.yaml (ignored by git) and edit it there.
+# Every key is optional; a missing or empty key uses the default shown here.
+
+# --- Read by the tools ---
+vinted_site: https://www.vinted.de            # your country's Vinted site
+currency: EUR
+items_dir: items                              # relative to the repo, or an absolute path
+chrome_port: 9222                             # Chrome remote-debugging (CDP) port
+chrome_profile_dir: ~/.vinted-chrome-profile  # holds your Vinted login; keep it outside the repo
+chrome_path: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome  # Linux: e.g. /usr/bin/google-chrome
+
+# --- Read by your AI assistant (see CLAUDE.md) ---
+owner_name:                                   # optional, how the assistant addresses you
+country: "DE"                                 # keep the quotes
+listing_language: de                          # language of the title
+description_languages: [de, en]               # in this order
+price_tier: optimal                           # bargain, optimal or premium
+price_floor: minimum                          # never go below this tier without your approval
+tracker_sheet_id:                             # optional Google Sheet id
+tracker_sheet_tab:                            # optional tab name

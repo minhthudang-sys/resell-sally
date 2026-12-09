@@ -8,7 +8,8 @@ Usage:
     python tools/fill_listing.py items/<item-folder> --upload   click Upload on the already-filled form
                                                                 (only after the owner approved this item)
 
-Options --site and --port override vinted_site and chrome_port from config.local.yaml.
+Options --site, --port and --ui-language override vinted_site, chrome_port and vinted_ui_language
+from config.local.yaml. The site may show in any language in locales/ (English, German).
 
 Before running: start Chrome with start-chrome.sh (Windows: start-chrome.bat) and make sure you are logged in to Vinted there.
 The script opens a new tab, fills every field, saves a screenshot to the item folder,
@@ -23,6 +24,7 @@ import time
 from pathlib import Path
 
 from config import load_config
+from locales import LANGUAGES, MissingTranslation, load_locale, localize
 
 REQUIRED = ["title", "description", "category", "brand", "size", "condition", "price", "photos"]
 
@@ -76,8 +78,12 @@ def open_dropdown(page, label):
     pause()
 
 
-def fill_form(page, listing):
+def fill_form(page, listing, lang):
+    """Fill every field. Values in `listing` are translated into the site's language `lang` first."""
     problems = []
+    form = localize(listing, lang)
+    text = load_locale(lang)
+    labels = text["labels"]
 
     def photos():
         page.set_input_files('[data-testid="add-photos-input"]', listing["_photo_paths"])
@@ -94,7 +100,7 @@ def fill_form(page, listing):
         page.fill('[data-testid="description--input"]', listing["description"])
 
     def category():
-        cat = listing["category"]
+        cat = form["category"]
         page.click('[data-testid="catalog-select-dropdown-input"]')
         pause()
         page.fill("#catalog-search-input", cat["search"])
@@ -113,11 +119,11 @@ def fill_form(page, listing):
         )
 
     def brand():
-        open_dropdown(page, "Brand")
-        page.get_by_placeholder("Search brands").fill(listing["brand"])
+        open_dropdown(page, labels["brand"])
+        page.get_by_placeholder(text["search_brands"]).fill(listing["brand"])
         pause()
-        if listing["brand"] == "No brand":
-            pick_text(page, "List without brand")
+        if form["brand"] == "No brand":
+            pick_text(page, text["list_without_brand"])
             return
         page.get_by_role("radio", name=listing["brand"], exact=True).first.click()
         # Some brands open a "Proof of authenticity" popup that blocks the rest of the form.
@@ -127,23 +133,23 @@ def fill_form(page, listing):
             popup_close.click()
 
     def size():
-        open_dropdown(page, "Size")
-        pick_text(page, listing["size"])
+        open_dropdown(page, labels["size"])
+        pick_text(page, form["size"])
 
     def condition():
-        open_dropdown(page, "Condition")
-        pick_text(page, listing["condition"])
+        open_dropdown(page, labels["condition"])
+        pick_text(page, form["condition"])
 
     def colours():
-        open_dropdown(page, "Colours")
-        for c in listing["colours"][:2]:
+        open_dropdown(page, labels["colours"])
+        for c in form["colours"][:2]:
             pick_text(page, c)
             pause()
         page.keyboard.press("Escape")
 
     def materials():
-        open_dropdown(page, "Material")
-        for m in listing["materials"][:3]:
+        open_dropdown(page, labels["material"])
+        for m in form["materials"][:3]:
             pick_text(page, m)
             pause()
         page.keyboard.press("Escape")
@@ -153,11 +159,12 @@ def fill_form(page, listing):
         field.click()
         field.press("ControlOrMeta+A")
         field.press("Backspace")
-        field.type(f'{listing["price"]:.2f}'.replace(".00", ""), delay=80)
+        amount = f'{listing["price"]:.2f}'.replace(".00", "").replace(".", text.get("decimal_separator", "."))
+        field.type(amount, delay=80)
         field.press("Tab")
 
     def parcel():
-        pick_text(page, listing["parcel"])
+        pick_text(page, form["parcel"])
 
     steps = [("photos", photos), ("title", title), ("description", description), ("category", category),
              ("brand", brand), ("size", size), ("condition", condition)]
@@ -208,6 +215,8 @@ def main():
     mode.add_argument("--upload", action="store_true", help="click Upload on the already-filled form")
     parser.add_argument("--site", default=config["vinted_site"], help="Vinted site (now: %(default)s)")
     parser.add_argument("--port", default=config["chrome_port"], type=int, help="Chrome port (now: %(default)s)")
+    parser.add_argument("--ui-language", default=config["vinted_ui_language"], choices=["auto"] + LANGUAGES,
+                        help="language the Vinted site shows; auto reads it from the page (now: %(default)s)")
     args = parser.parse_args()
 
     item_dir = Path(args.item)
@@ -216,7 +225,18 @@ def main():
     listing = load_listing(item_dir)
     print(f'Listing: {listing["title"]} | {config["currency"]} {listing["price"]} | {len(listing["_photo_paths"])} photos')
     if args.check:
-        print("listing.json and photos look fine.")
+        langs = LANGUAGES if args.ui_language == "auto" else [args.ui_language]
+        failed = []
+        for lang in langs:
+            try:
+                localize(listing, lang)
+                print(f"  {lang}: ok")
+            except MissingTranslation as e:
+                failed.append(lang)
+                print(f"  {lang}: {e}")
+        if args.ui_language != "auto" and failed:
+            sys.exit("listing.json can't be filled in on a site in this language yet.")
+        print("listing.json and photos look fine." + (" Some site languages need the fixes above." if failed else ""))
         return
 
     from playwright.sync_api import sync_playwright
@@ -237,8 +257,19 @@ def main():
             sys.exit(f"The sell form didn't load. Are you logged in to {args.site} in that Chrome window?")
         pause()
 
-        print("Filling the form:")
-        problems = fill_form(page, listing)
+        lang = args.ui_language
+        if lang == "auto":
+            lang = page.evaluate("document.documentElement.lang").split("-")[0].lower()
+            if lang not in LANGUAGES:
+                sys.exit(f'The Vinted site shows in "{lang}", which is not supported yet. Supported: '
+                         f'{", ".join(LANGUAGES)}. See locales/README.md to add it.')
+        try:
+            localize(listing, lang)
+        except MissingTranslation as e:
+            sys.exit(str(e))
+
+        print(f"Filling the form (site language: {lang}):")
+        problems = fill_form(page, listing, lang)
 
         page.locator('[data-testid="title--input"]').scroll_into_view_if_needed()
         shot = item_dir / "form-filled.png"

@@ -26,10 +26,11 @@ def main():
     out = item / "photos"
     out.mkdir(parents=True, exist_ok=True)
     for i, f in enumerate(files, 1):
-        im = ImageOps.exif_transpose(Image.open(f))
-        im.thumbnail((1600, 1600))
-        target = out / f"{i}.jpg"
-        im.convert("RGB").save(target, "JPEG", quality=88)
+        with Image.open(f) as original:  # closed right away, so Windows can delete or move it
+            im = ImageOps.exif_transpose(original)
+            im.thumbnail((1600, 1600))
+            target = out / f"{i}.jpg"
+            im.convert("RGB").save(target, "JPEG", quality=88)
         print(f"{f.name} -> {target}")
 
 

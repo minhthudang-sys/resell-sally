@@ -122,10 +122,25 @@ reports them as missing.
 
 ## Use it with an AI assistant
 
-[CLAUDE.md](CLAUDE.md) tells an assistant such as Claude Code how to work in this repo: read the photos,
-draft the listing, research prices, write `listing.json`, fill the form, then stop. Open the folder in your
-assistant and say "new items in the inbox". Put personal preferences in `CLAUDE.local.md`, which is ignored
-by git. The whole process is in [docs/vinted-resale-workflow.md](docs/vinted-resale-workflow.md).
+The easiest way: open this folder in an AI coding assistant (Claude Code, Codex, Cursor and others) and
+say "set me up". [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md) for other assistants) tells it to run
+setup, ask for your Vinted site, languages and currency, open the Chrome window for you to log in, and
+check everything works. After that, send it photos of an item and it drafts the listing, researches
+prices, writes `listing.json` and fills the form, then stops for you to review.
+
+### Getting photos to the assistant
+
+- **Claude desktop or web app:** upload the photos in the chat. The assistant saves and converts them.
+- **Assistants in a terminal:** an image pasted into the terminal is only shown to the assistant, not
+  saved. Drag the photo files into the terminal instead, or save them into `inbox/<item>/` yourself.
+- **Photos on your phone:** get them onto the computer first (AirDrop, iCloud Photos, Google Photos or a
+  cable). iPhone HEIC photos are fine.
+
+`tools/prepare_photos.py` turns them into upright JPGs and removes metadata such as GPS location.
+
+Put personal preferences in `CLAUDE.local.md`, which is ignored by git. The whole process is in
+[docs/vinted-resale-workflow.md](docs/vinted-resale-workflow.md), and Vinted know-how in
+[docs/vinted-tips.md](docs/vinted-tips.md).
 
 ## Folders
 
@@ -136,7 +151,7 @@ by git. The whole process is in [docs/vinted-resale-workflow.md](docs/vinted-res
 | `sold/` | Item folders after the sale |
 | `examples/` | A made-up item |
 | `tools/` | `fill_listing.py`, `prepare_photos.py`, `start_chrome.py`, `setup.py`, `config.py`, `locales.py` |
-| `docs/` | The workflow and the upload tool |
+| `docs/` | The workflow, the upload tool and Vinted tips |
 | `locales/` | What the Vinted site calls each field in English and German |
 | `tests/` | Unit tests: `python -m unittest discover -s tests` |
 

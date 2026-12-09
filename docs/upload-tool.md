@@ -7,9 +7,8 @@ and stops. You review and click Upload. Filling never submits the form.
 ## One-time setup
 
 ```bash
-./setup.sh                                  # creates .venv and installs the dependencies
-cp config.example.yaml config.local.yaml    # then edit it
-./start-chrome.sh                           # opens a separate Chrome window; log in to Vinted there once
+./setup.sh                  # Windows: setup.bat. Creates .venv, installs the dependencies, creates config.local.yaml
+./start-chrome.sh           # Windows: start-chrome.bat. Opens a separate Chrome window; log in to Vinted there once
 ```
 
 Chrome needs its own profile folder (`chrome_profile_dir`) for remote control, so this window
@@ -17,12 +16,14 @@ is separate from your normal Chrome. Its Vinted login is remembered between runs
 
 ## Per item
 
+With the virtual environment active (`source .venv/bin/activate`, Windows: `.venv\Scripts\activate`):
+
 ```bash
-./start-chrome.sh                                                    # if that window isn't open
-.venv/bin/python tools/prepare_photos.py inbox/<item> items/<item>   # HEIC -> JPG, GPS removed
-.venv/bin/python tools/fill_listing.py items/<item> --check          # validate listing.json + photos
-.venv/bin/python tools/fill_listing.py items/<item>                  # fill the form
-.venv/bin/python tools/fill_listing.py items/<item> --upload         # click Upload, only after the owner approved this item
+./start-chrome.sh                                          # Windows: start-chrome.bat; if that window isn't open
+python tools/prepare_photos.py inbox/<item> items/<item>   # HEIC -> JPG, GPS removed
+python tools/fill_listing.py items/<item> --check          # validate listing.json + photos
+python tools/fill_listing.py items/<item>                  # fill the form
+python tools/fill_listing.py items/<item> --upload         # click Upload, only after the owner approved this item
 ```
 
 `--site` and `--port` override `vinted_site` and `chrome_port` for one run.

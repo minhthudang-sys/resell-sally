@@ -5,6 +5,13 @@ For AI coding assistants other than Claude Code (Codex, Cursor, Gemini CLI and o
 Read and follow [CLAUDE.md](CLAUDE.md). It covers the first-run setup, how to take in photos, the steps for
 each item and the listing style. The hard rules are repeated here so they're never missed.
 
+## Sandboxed assistants (Codex and others)
+Chrome can't be started from inside a sandbox; on macOS it fails silently. `start-chrome.sh` waits for the
+debugging port and says so if Chrome didn't come up. Then run it with sandbox escalation (outside the
+sandbox), or ask the owner to run `./start-chrome.sh` (Windows: `start-chrome.bat`) in their own terminal.
+The Chrome profile folder (`chrome_profile_dir`, default `~/.vinted-chrome-profile`) lives outside the repo,
+so the assistant also needs permission to write there.
+
 ## Hard rules
 - Never ask for or type the owner's Vinted password. They log in themselves.
 - Never click Upload, and never run `fill_listing.py --upload`, unless the owner says yes for that specific item.

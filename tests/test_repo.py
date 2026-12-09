@@ -65,3 +65,35 @@ class PreparePhotosTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StartChromeTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import start_chrome
+        self.sc = start_chrome
+
+    def tearDown(self):
+        sys.path.remove(str(ROOT / "tools"))
+
+    def test_macos_launches_through_open_with_the_app_bundle(self):
+        chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        cmd = self.sc.launch_command(chrome, 9222, "/tmp/profile", "https://www.vinted.de", platform="darwin")
+        self.assertEqual(cmd[:4], ["open", "-na", str(Path("/Applications/Google Chrome.app")), "--args"])
+        self.assertIn("--remote-debugging-port=9222", cmd)
+        self.assertIn("--user-data-dir=/tmp/profile", cmd)
+        self.assertEqual(cmd[-1], "https://www.vinted.de")
+
+    def test_other_systems_start_the_binary_directly(self):
+        for platform, chrome in (("linux", "/usr/bin/google-chrome"),
+                                 ("win32", r"C:\Program Files\Google\Chrome\Application\chrome.exe")):
+            cmd = self.sc.launch_command(chrome, 9223, "profile", "https://www.vinted.fr", platform=platform)
+            self.assertEqual(cmd[0], str(chrome))
+            self.assertIn("--remote-debugging-port=9223", cmd)
+
+    def test_macos_binary_outside_an_app_bundle_is_started_directly(self):
+        cmd = self.sc.launch_command("/opt/chrome/chrome", 9222, "p", "https://www.vinted.de", platform="darwin")
+        self.assertEqual(cmd[0], str("/opt/chrome/chrome"))
+
+    def test_wait_for_port_gives_up(self):
+        self.assertFalse(self.sc.wait_for_port(1, 1))

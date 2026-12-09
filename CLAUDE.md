@@ -16,6 +16,9 @@ If `.venv/` or `config.local.yaml` is missing, set the owner up before anything 
    `config.local.yaml`.
 3. Run `./start-chrome.sh` (Windows: `start-chrome.bat`) and ask the owner to log in to Vinted in that
    window themselves. Never ask for or type their password.
+   The script waits until Chrome answers on its debugging port. If it reports that Chrome didn't start,
+   you're probably running in a sandbox (Codex does by default): ask to run it outside the sandbox, or ask
+   the owner to run `./start-chrome.sh` in their own terminal. Don't keep retrying.
 4. Run `python tools/fill_listing.py examples/example-item --check` with the `.venv` Python. Missing
    example photos are expected; the field checks for each site language should say "ok".
 5. End with a short "You're ready" summary: what was set up, how to add an item (send photos, see

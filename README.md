@@ -64,6 +64,10 @@ This opens a separate Chrome window with its own profile. Log in to Vinted there
 is remembered in that profile folder. The tools never see or ask for your password. If that window is
 already open, the script says so and starts nothing.
 
+The script waits up to 20 seconds for Chrome to open its debugging port and tells you if it didn't. On
+macOS it opens Chrome the same way a double-click does. If an AI assistant runs it inside a sandbox (Codex
+does by default), Chrome can't start; run the script yourself in a normal terminal instead.
+
 While this window is open, any program on your computer can control it through the debugging port. Close
 it when you're done, and don't use it for other accounts.
 

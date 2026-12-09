@@ -12,7 +12,8 @@ Chrome window. You review the form and decide on every upload.
 
 - Python 3.9 or newer
 - Google Chrome
-- A Vinted account, with the site language set to English (the script looks for the English field labels)
+- A Vinted account. The Vinted site can show in English or German; the script notices which one
+  (set `vinted_ui_language` to choose yourself). More languages can be added, see [locales/](locales/README.md).
 
 Works on macOS, Windows and Linux. It's mostly used on macOS; CI checks the other two, but without a real
 Vinted login.
@@ -115,7 +116,7 @@ python tools/fill_listing.py items/<item> --upload
 ```
 
 `colours`, `materials` and `parcel` are optional. Category, size, condition, colour and material must match
-Vinted's own names. [docs/upload-tool.md](docs/upload-tool.md) explains every field, and
+Vinted's own names, in English or German; they're translated for whichever language your site shows. [docs/upload-tool.md](docs/upload-tool.md) explains every field, and
 [examples/example-item/](examples/example-item/) has a made-up item. It has no photos, so `--check`
 reports them as missing.
 
@@ -134,8 +135,10 @@ by git. The whole process is in [docs/vinted-resale-workflow.md](docs/vinted-res
 | `items/<item>/` | `listing.md`, `listing.json`, `photos/` |
 | `sold/` | Item folders after the sale |
 | `examples/` | A made-up item |
-| `tools/` | `fill_listing.py`, `prepare_photos.py`, `start_chrome.py`, `setup.py`, `config.py` |
+| `tools/` | `fill_listing.py`, `prepare_photos.py`, `start_chrome.py`, `setup.py`, `config.py`, `locales.py` |
 | `docs/` | The workflow and the upload tool |
+| `locales/` | What the Vinted site calls each field in English and German |
+| `tests/` | Unit tests: `python -m unittest discover -s tests` |
 
 The contents of `inbox/`, `items/` and `sold/` are ignored by git, so your photos and prices stay on
 your computer.

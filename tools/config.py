@@ -14,6 +14,7 @@ DEFAULTS = {
     "items_dir": "items",
     "chrome_port": 9222,
     "chrome_profile_dir": "~/.vinted-chrome-profile",
+    "vinted_ui_language": "auto",  # language the Vinted site shows: auto, en or de
     "chrome_path": "",  # empty: tools/start_chrome.py finds Chrome itself
 }
 

@@ -1,0 +1,83 @@
+# German Vinted site UI (vinted.de with the site language set to Deutsch).
+#
+# Keys on the left are the English names used in listing.json; values are what the German site shows.
+# "verified" = seen in vinted.de's own page text or translation table (checked 2026-12-09).
+# "unverified" = a best guess; if a field fails on the German site, check the text there and fix it here.
+language: de
+labels:
+  brand: Marke                         # verified
+  size: Größe                          # verified
+  condition: Zustand                   # verified
+  colours: Farbe                       # verified
+  material: Material                   # verified as a catalogue filter, unverified on the sell form
+search_brands: Marke suchen            # verified
+list_without_brand: Keine Marke        # verified
+decimal_separator: ","                  # unverified: the price field may want 7,50 instead of 7.50
+
+conditions:                            # all verified
+  New with tags: Neu, mit Etikett
+  New without tags: Neu, ohne Etikett
+  Very good: Sehr gut
+  Good: Gut
+  Satisfactory: Zufriedenstellend
+
+parcels:                               # all verified
+  Small: Klein
+  Medium: Mittel
+  Large: Groß
+
+sizes:
+  One size: Einheitsgröße              # verified
+  years: Jahre                         # verified, e.g. "13 years / 158 cm" -> "13 Jahre / 158 cm"
+
+colours:                               # all unverified
+  Black: Schwarz
+  Brown: Braun
+  Grey: Grau
+  Beige: Beige
+  Pink: Rosa
+  Purple: Lila
+  Red: Rot
+  Yellow: Gelb
+  Blue: Blau
+  Green: Grün
+  Orange: Orange
+  White: Weiß
+  Silver: Silber
+  Gold: Gold
+  Multi: Mehrfarbig
+  Khaki: Khaki
+  Turquoise: Türkis
+  Cream: Creme
+  Apricot: Apricot
+  Coral: Koralle
+  Burgundy: Burgunderrot
+  Rose: Altrosa
+  Lilac: Flieder
+  Light blue: Hellblau
+  Navy: Marineblau
+  Dark green: Dunkelgrün
+  Mustard: Senf
+  Mint: Mint
+
+materials:                             # all unverified
+  Acrylic: Acryl
+  Alpaca: Alpaka
+  Cashmere: Kaschmir
+  Cotton: Baumwolle
+  Denim: Denim
+  Down: Daunen
+  Elastane: Elasthan
+  Faux fur: Kunstpelz
+  Faux leather: Kunstleder
+  Lace: Spitze
+  Leather: Leder
+  Linen: Leinen
+  Mohair: Mohair
+  Nylon: Nylon
+  Polyester: Polyester
+  Satin: Satin
+  Silk: Seide
+  Velvet: Samt
+  Viscose: Viskose
+  Wool: Wolle

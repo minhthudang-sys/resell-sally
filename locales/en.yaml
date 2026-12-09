@@ -1,0 +1,10 @@
+# English Vinted site UI. These are the canonical names used in listing.json.
+language: en
+labels:              # dropdown buttons on the "Sell an item" form, matched by how their text starts
+  brand: Brand
+  size: Size
+  condition: Condition
+  colours: Colours
+  material: Material
+search_brands: Search brands          # placeholder of the brand search field
+list_without_brand: List without brand

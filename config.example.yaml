@@ -4,6 +4,7 @@
 # --- Read by the tools ---
 vinted_site: https://www.vinted.de            # your country's Vinted site
 currency: EUR
+vinted_ui_language: auto                       # language your Vinted site shows: auto, en or de
 items_dir: items                              # relative to the repo, or an absolute path
 chrome_port: 9222                             # Chrome remote-debugging (CDP) port
 chrome_profile_dir: ~/.vinted-chrome-profile  # holds your Vinted login; keep it outside the repo

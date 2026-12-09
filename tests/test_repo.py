@@ -43,10 +43,10 @@ class PreparePhotosTest(unittest.TestCase):
             Image.new("RGB", (20, 20)).save(src / "a.png")
             subprocess.run([sys.executable, str(ROOT / "tools/prepare_photos.py"), str(src), str(item)],
                            check=True, capture_output=True)
-            first, second = Image.open(item / "photos/1.jpg"), Image.open(item / "photos/2.jpg")
-            self.assertEqual(first.size, (20, 20))
-            self.assertEqual(second.size, (30, 40))
-            self.assertEqual(dict(second.getexif()), {})
+            with Image.open(item / "photos/1.jpg") as first, Image.open(item / "photos/2.jpg") as second:
+                self.assertEqual(first.size, (20, 20))
+                self.assertEqual(second.size, (30, 40))
+                self.assertEqual(dict(second.getexif()), {})
 
     def test_reads_heic(self):
         from PIL import Image
@@ -59,7 +59,8 @@ class PreparePhotosTest(unittest.TestCase):
             Image.new("RGB", (16, 16), "blue").save(src / "photo.heic")
             subprocess.run([sys.executable, str(ROOT / "tools/prepare_photos.py"), str(src), str(item)],
                            check=True, capture_output=True)
-            self.assertEqual(Image.open(item / "photos/1.jpg").format, "JPEG")
+            with Image.open(item / "photos/1.jpg") as out:
+                self.assertEqual(out.format, "JPEG")
 
 
 if __name__ == "__main__":

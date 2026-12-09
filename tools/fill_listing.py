@@ -245,7 +245,10 @@ def main():
         try:
             browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{args.port}")
         except Exception:
-            sys.exit("Can't reach Chrome. Start it first with start-chrome.sh (Windows: start-chrome.bat)")
+            sys.exit(f"Can't reach Chrome on port {args.port}. Start it first with start-chrome.sh "
+                     "(Windows: start-chrome.bat). If Chrome is open, check in your own terminal with "
+                     f"curl http://127.0.0.1:{args.port}/json/version; if that works, the assistant's sandbox is "
+                     "blocking network access (see AGENTS.md).")
         if args.upload:
             click_upload(browser, listing)
             return

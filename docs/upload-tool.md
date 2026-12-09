@@ -46,9 +46,21 @@ Full sample: [`examples/example-item/listing.json`](../examples/example-item/lis
 | parcel | "Small" | optional: Small, Medium, Large |
 | photos | ["photos/1.jpg", ...] | first one is the main photo, max 20 |
 
-The tool finds the dropdowns by their English labels (Brand, Size, Condition, Colours, Material), so
-set the Vinted site to English. Titles and descriptions can be in any language. For another site
-language, change the labels in `tools/fill_listing.py`.
+Write values with Vinted's English names, as in the table, or with the German ones (e.g. "Sehr gut",
+"Bauchfreie Tops"). The tool translates them for the language your Vinted site shows, which it reads from
+the page; set `vinted_ui_language: en` or `de` in your config, or `--ui-language`, to choose yourself.
+`--check` tells you whether an item can be filled in on an English and a German site.
+
+Category names come from `locales/categories.json`. If a category isn't found there, give it in the site's
+language as an extra block:
+
+```json
+"category": {"search": "crop top", "name": "Crop tops", "path": "Women > Clothing > Tops & t-shirts",
+             "de": {"search": "bauchfreie tops", "name": "Bauchfreie Tops", "path": "Damen > Kleidung > Tops & T-Shirts"}}
+```
+
+Some German names in `locales/de.yaml` (colours, materials) are still unverified and marked so. If a
+field fails on the German site, check the text Vinted shows and fix it there.
 
 ## Vinted's own names
 

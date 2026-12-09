@@ -36,6 +36,8 @@ jobs:
         run: |
           python tools/fill_listing.py --help
           python tools/start_chrome.py --help
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
       - name: Check the example item, with placeholder photos
         run: |
           python -c "from PIL import Image; import pathlib; d = pathlib.Path('examples/example-item/photos'); d.mkdir(exist_ok=True); [Image.new('RGB', (8, 8)).save(d / f'{i}.jpg') for i in (1, 2, 3)]"

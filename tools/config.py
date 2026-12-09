@@ -1,7 +1,8 @@
 """Settings from config.local.yaml, with defaults for anything not set.
 
-Usage: python tools/config.py <key>    print one setting (used by start-chrome.sh)
+Usage: python tools/config.py <key>    print one setting
 """
+import os
 import sys
 from pathlib import Path
 
@@ -13,8 +14,12 @@ DEFAULTS = {
     "items_dir": "items",
     "chrome_port": 9222,
     "chrome_profile_dir": "~/.vinted-chrome-profile",
-    "chrome_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "chrome_path": "",  # empty: tools/start_chrome.py finds Chrome itself
 }
+
+
+def _path(value) -> Path:
+    return Path(os.path.expandvars(str(value))).expanduser()
 
 
 def load_config() -> dict:
@@ -25,8 +30,9 @@ def load_config() -> dict:
         local = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
         config.update({k: v for k, v in local.items() if v is not None})
     config["vinted_site"] = config["vinted_site"].rstrip("/")
-    config["chrome_profile_dir"] = str(Path(config["chrome_profile_dir"]).expanduser())
-    config["items_dir"] = str(ROOT / Path(config["items_dir"]).expanduser())
+    config["chrome_profile_dir"] = str(_path(config["chrome_profile_dir"]))
+    config["items_dir"] = str(ROOT / _path(config["items_dir"]))
+    config["chrome_path"] = str(_path(config["chrome_path"])) if config["chrome_path"] else ""
     return config
 
 

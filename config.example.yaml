@@ -7,7 +7,10 @@ currency: EUR
 items_dir: items                              # relative to the repo, or an absolute path
 chrome_port: 9222                             # Chrome remote-debugging (CDP) port
 chrome_profile_dir: ~/.vinted-chrome-profile  # holds your Vinted login; keep it outside the repo
-chrome_path: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome  # Linux: e.g. /usr/bin/google-chrome
+chrome_path:                                  # empty: found automatically. Examples:
+#   macOS:   /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+#   Windows: C:\Program Files\Google\Chrome\Application\chrome.exe
+#   Linux:   /usr/bin/google-chrome
 
 # --- Read by your AI assistant (see CLAUDE.md) ---
 owner_name:                                   # optional, how the assistant addresses you

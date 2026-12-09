@@ -14,52 +14,75 @@ Chrome window. You review the form and decide on every upload.
 - Google Chrome
 - A Vinted account, with the site language set to English (the script looks for the English field labels)
 
-Built and used on macOS. On Linux, set `chrome_path` in your config; this is untested. `start-chrome.sh`
-and `setup.sh` are bash scripts, so they don't run directly on Windows.
+Works on macOS, Windows and Linux. It's mostly used on macOS; CI checks the other two, but without a real
+Vinted login.
 
 ## Setup
+
+### macOS and Linux
 
 ```bash
 git clone <this-repo-url> resell-sally
 cd resell-sally
-./setup.sh                                  # creates .venv and installs requirements.txt
-cp config.example.yaml config.local.yaml    # then edit it
+./setup.sh                    # creates .venv, installs requirements.txt, creates config.local.yaml
+source .venv/bin/activate     # in every new terminal
 ```
+
+### Windows
+
+1. Install Python from [python.org](https://www.python.org/downloads/). In the installer, tick
+   **Add python.exe to PATH**.
+2. In Command Prompt:
+
+   ```bat
+   git clone <this-repo-url> resell-sally
+   cd resell-sally
+   setup.bat
+   .venv\Scripts\activate
+   ```
+
+   Run `.venv\Scripts\activate` in every new Command Prompt. Without git, download the repo as a ZIP from
+   GitHub and unpack it.
+
+### Then, on every system
+
+Edit `config.local.yaml`, which setup created from `config.example.yaml` and git ignores. It sets your
+Vinted site, currency, listing languages, price tier, Chrome port and profile folder, and an optional
+tracker sheet. Chrome is found automatically; set `chrome_path` only if it isn't.
 
 You don't need `playwright install`: the script attaches to your own Chrome over its remote-debugging
 port (CDP) instead of using a Playwright browser.
 
-`config.local.yaml` is ignored by git. It sets your Vinted site, currency, listing languages, price tier,
-Chrome port and profile folder, and an optional tracker sheet. Without it, the defaults are used
-(vinted.de, EUR).
-
 ## Start Chrome and log in
 
 ```bash
-./start-chrome.sh
+./start-chrome.sh             # Windows: start-chrome.bat
 ```
 
 This opens a separate Chrome window with its own profile. Log in to Vinted there yourself, once; the login
-is remembered in that profile folder. The tools never see or ask for your password.
+is remembered in that profile folder. The tools never see or ask for your password. If that window is
+already open, the script says so and starts nothing.
 
 While this window is open, any program on your computer can control it through the debugging port. Close
 it when you're done, and don't use it for other accounts.
 
 ## Add an item
 
+The commands below assume the virtual environment is active (see Setup).
+
 1. Put the photos in `inbox/<item>/`: front, back, label, flaws.
 2. Convert them to JPG. This also removes metadata such as GPS location:
 
    ```bash
-   .venv/bin/python tools/prepare_photos.py inbox/<item> items/<item>
+   python tools/prepare_photos.py inbox/<item> items/<item>
    ```
 
 3. Write `items/<item>/listing.json` (format below).
 4. Check it, then fill the form:
 
    ```bash
-   .venv/bin/python tools/fill_listing.py items/<item> --check
-   .venv/bin/python tools/fill_listing.py items/<item>
+   python tools/fill_listing.py items/<item> --check
+   python tools/fill_listing.py items/<item>
    ```
 
 5. Review the form in Chrome and click Upload. Move the folder to `sold/` once it sells.
@@ -70,7 +93,7 @@ Filling the form never clicks Upload. The `--upload` flag clicks it on a form th
 and is meant only for an item whose owner has just reviewed and approved it:
 
 ```bash
-.venv/bin/python tools/fill_listing.py items/<item> --upload
+python tools/fill_listing.py items/<item> --upload
 ```
 
 ## listing.json
@@ -111,7 +134,7 @@ by git. The whole process is in [docs/vinted-resale-workflow.md](docs/vinted-res
 | `items/<item>/` | `listing.md`, `listing.json`, `photos/` |
 | `sold/` | Item folders after the sale |
 | `examples/` | A made-up item |
-| `tools/` | `fill_listing.py`, `prepare_photos.py`, `config.py` |
+| `tools/` | `fill_listing.py`, `prepare_photos.py`, `start_chrome.py`, `setup.py`, `config.py` |
 | `docs/` | The workflow and the upload tool |
 
 The contents of `inbox/`, `items/` and `sold/` are ignored by git, so your photos and prices stay on
@@ -119,4 +142,5 @@ your computer.
 
 ## License
 
-There is no license file yet, so no reuse rights are granted by default.
+MIT, see [LICENSE](LICENSE). The license covers this code only. Whether and how you automate your own
+Vinted account is up to you and Vinted's terms (see the warning at the top).

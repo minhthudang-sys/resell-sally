@@ -63,7 +63,7 @@ based on. Buyers pay the buyer protection fee on top; the seller receives the li
 ## Step 4: Publishing
 
 - The assistant writes `listing.json`; `tools/fill_listing.py` fills every field, photos included, in the
-  Chrome window from `start-chrome.sh` (see [upload-tool.md](upload-tool.md)).
+  Chrome window from `start-chrome.sh` or `start-chrome.bat` (see [upload-tool.md](upload-tool.md)).
 - The owner checks the form and clicks Upload.
 - The assistant may run `--upload` only after the owner says yes for that specific item. Vinted's terms
   discourage automation, so a person decides on every upload.

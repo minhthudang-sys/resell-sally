@@ -10,7 +10,7 @@ Usage:
 
 Options --site and --port override vinted_site and chrome_port from config.local.yaml.
 
-Before running: start Chrome with ./start-chrome.sh and make sure you are logged in to Vinted there.
+Before running: start Chrome with start-chrome.sh (Windows: start-chrome.bat) and make sure you are logged in to Vinted there.
 The script opens a new tab, fills every field, saves a screenshot to the item folder,
 and stops so you can review the form.
 """
@@ -225,7 +225,7 @@ def main():
         try:
             browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{args.port}")
         except Exception:
-            sys.exit("Can't reach Chrome. Start it first with ./start-chrome.sh")
+            sys.exit("Can't reach Chrome. Start it first with start-chrome.sh (Windows: start-chrome.bat)")
         if args.upload:
             click_upload(browser, listing)
             return
